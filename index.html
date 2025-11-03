@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soal Grafik Garis</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #b8e0d2; /* hijau pastel */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      max-width: 700px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #004d40;
+    }
+
+    iframe {
+      border: 2px solid #66bb6a;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      background-color: #4caf50;
+      color: white;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    button:hover {
+      background-color: #2e7d32;
+    }
+
+    .penjelasan {
+      display: none;
+      margin-top: 20px;
+      background: #e8f5e9;
+      border-left: 5px solid #4caf50;
+      padding: 15px;
+      border-radius: 10px;
+      line-height: 1.7;
+    }
+
+    #grafikJawaban {
+      display: none;
+      margin-top: 20px;
+      border: 2px solid #43a047;
+      background: #f9fff9;
+      border-radius: 10px;
+      width: 100%;
+      height: 400px;
+    }
+
+    p {
+      font-size: 17px;
+      color: #333;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>📉 Soal Grafik Garis</h2>
+    <p>
+      Gunakan grafik GeoGebra di bawah ini untuk menentukan garis dari persamaan:<br>
+      <strong>y = (1/3)x - 2</strong><br>
+      Kemudian klik tombol di bawah untuk melihat grafik dan penjelasannya.
+    </p>
+
+    <!-- GeoGebra interaktif untuk siswa -->
+    <iframe src="https://www.geogebra.org/calculator/jugyaujs"
+      width="100%" height="400" allowfullscreen></iframe>
+
+    <button onclick="tampilkanJawaban()">Periksa Jawaban & Lihat Penjelasan</button>
+
+    <!-- Grafik pembahasan (tanpa GeoGebra) -->
+    <canvas id="grafikJawaban"></canvas>
+
+    <!-- Penjelasan muncul setelah menjawab -->
+    <div class="penjelasan" id="penjelasan">
+      <strong>Penjelasan:</strong><br><br>
+      Diketahui persamaan garis <b>y = (1/3)x - 2</b>.<br><br>
+      Substitusi nilai x:<br>
+      • Saat x = 0 → y = (1/3)(0) - 2 = -2<br>
+      • Saat x = 6 → y = (1/3)(6) - 2 = 0<br><br>
+      Jadi dua titiknya adalah (0, -2) dan (6, 0).<br><br>
+      Hubungkan kedua titik tersebut, maka terbentuk garis miring ke atas dari kiri ke kanan.<br><br>
+      <b>Kesimpulan:</b><br>
+      Garis memotong sumbu Y di titik (0, -2) dan sumbu X di titik (6, 0).
+    </div>
+  </div>
+
+  <script>
+    function tampilkanJawaban() {
+      document.getElementById("grafikJawaban").style.display = "block";
+      document.getElementById("penjelasan").style.display = "block";
+
+      const canvas = document.getElementById("grafikJawaban");
+      const ctx = canvas.getContext("2d");
+      const width = canvas.width = canvas.offsetWidth;
+      const height = canvas.height = 400;
+      const step = 40;
+
+      // Gambar grid
+      ctx.strokeStyle = "#ddd";
+      for (let x = 0; x <= width; x += step) {
+        ctx.beginPath();
+        ctx.moveTo(x, 0);
+        ctx.lineTo(x, height);
+        ctx.stroke();
+      }
+      for (let y = 0; y <= height; y += step) {
+        ctx.beginPath();
+        ctx.moveTo(0, y);
+        ctx.lineTo(width, y);
+        ctx.stroke();
+      }
+
+      // Gambar sumbu X dan Y
+      ctx.strokeStyle = "#000";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(0, height / 2);
+      ctx.lineTo(width, height / 2);
+      ctx.moveTo(width / 2, 0);
+      ctx.lineTo(width / 2, height);
+      ctx.stroke();
+
+      // Titik (0, -2) dan (6, 0)
+      const scale = 30;
+      const x1 = width / 2 + 0 * scale;
+      const y1 = height / 2 - (-2) * scale;
+      const x2 = width / 2 + 6 * scale;
+      const y2 = height / 2 - 0 * scale;
+
+      // Gambar garis
+      ctx.strokeStyle = "red";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1);
+      ctx.lineTo(x2, y2);
+      ctx.stroke();
+
+      // Gambar titik
+      ctx.fillStyle = "blue";
+      ctx.beginPath();
+      ctx.arc(x1, y1, 5, 0, Math.PI * 2);
+      ctx.arc(x2, y2, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Label titik
+      ctx.fillStyle = "#000";
+      ctx.font = "14px Poppins";
+      ctx.fillText("(0, -2)", x1 + 10, y1 - 10);
+      ctx.fillText("(6, 0)", x2 + 10, y2 - 10);
+    }
+  </script>
+
+</body>
+</html>
